@@ -25,8 +25,9 @@ SELECT *
 FROM tickets 
 WHERE passenger_name LIKE '%Irina%';
 
-
+--
 -- A partir de aquí son queries opcionales para continuar practicando:
+--
 
 -- 6. Mostrar las ciudades con más de un aeropuerto.
 SELECT 
@@ -55,4 +56,7 @@ HAVING
     COUNT(*) > 1;
 
 -- 9. Vuelos con retraso de salida superior a una hora.
-
+SELECT *
+FROM flights
+WHERE
+    actual_departure - scheduled_departure > INTERVAL '1 hour';
