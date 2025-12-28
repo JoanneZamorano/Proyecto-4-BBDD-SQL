@@ -6,7 +6,8 @@ WHERE status = 'On Time'
 
 -- 2. Escribe una consulta que extraiga todas las columnas de la tabla bookings y refleje todas las reservas que han supuesto una cantidad total mayor a 1.000.000 (Unidades monetarias).
 -- Nota: las tablas son públicas de Rusia, por tanto son Rublos sus unidades monetarias
-SELECT * FROM bookings 
+SELECT * 
+FROM bookings 
 WHERE total_amount > 1000000;
 
 -- 3. Escribe una consulta que extraiga todas las columnas de los datos de los modelos de aviones disponibles (aircraft_data). 
@@ -28,7 +29,8 @@ WHERE passenger_name LIKE '%Irina%';
 -- A partir de aquí son queries opcionales para continuar practicando:
 
 -- 6. Mostrar las ciudades con más de un aeropuerto.
-SELECT city, COUNT(*) AS num_airports
+SELECT 
+    city, COUNT(*) AS num_airports
 FROM airports_data
 GROUP BY
     city
@@ -36,14 +38,21 @@ HAVING
     COUNT(*) > 1;
 
 -- 7. Mostrar el número de vuelos por modelo de avión.
-SELECT aircraft_code, COUNT(*) AS num_flights
+SELECT 
+    aircraft_code, COUNT(*) AS num_flights
 FROM flights
 GROUP BY
     aircraft_code
 ORDER BY num_flights DESC;
 
 -- 8. Reservas con más de un billete (varios pasajeros).
-
+SELECT 
+    book_ref, COUNT(*) AS num_tickets
+FROM tickets
+GROUP BY
+    book_ref
+HAVING
+    COUNT(*) > 1;
 
 -- 9. Vuelos con retraso de salida superior a una hora.
 
